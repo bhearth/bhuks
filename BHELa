@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bhola, Bhala, Bhula</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;1,400&family=Karla:wght@300;400;500&display=swap');
+
+:root{
+  --paper:#E8DEC1;
+  --ink:#2A2014;
+  --ink-soft:#6B5B3E;
+  --saffron:#B9822A;
+  --indigo:#2F3F63;
+  --leaf:#4A5C39;
+  --brick:#9C4C39;
+  --plum:#5C3A55;
+  --slate:#4B5A63;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Karla',sans-serif;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0,0,0,0.03) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(0,0,0,0.035) 0, transparent 45%);
+}
+.leaf{max-width:640px;margin:0 auto;padding:8vh 6vw;border-bottom:1px solid rgba(42,32,20,0.16);position:relative;}
+.leaf::before{content:'';position:absolute;left:0;top:0;width:100%;height:100%;
+  background:linear-gradient(90deg, rgba(42,32,20,0.05), transparent 3%, transparent 97%, rgba(42,32,20,0.05));
+  pointer-events:none;}
+.folio{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-soft);
+  display:flex;justify-content:space-between;margin-bottom:2.6rem;}
+.roundel{width:88px;height:88px;margin:0 auto 2rem;border:1px solid var(--ink-soft);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.roundel.two{display:flex;gap:6px;width:auto;border:none;}
+.roundel.two .r{width:64px;height:64px;border:1px solid var(--ink-soft);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;}
+.roundel svg{width:50px;height:50px;}
+.roundel.two svg{width:36px;height:36px;}
+.headline{font-family:'Spectral',serif;font-weight:500;text-align:center;
+  font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.18;margin-bottom:1.5rem;color:var(--ink);}
+.headline em{font-style:italic;color:var(--saffron);}
+.body-text{font-size:1.03rem;line-height:1.85;color:var(--ink-soft);max-width:50ch;margin:0 auto;}
+.body-text p{margin-bottom:1rem;}
+.body-text .drop{float:left;font-family:'Spectral',serif;font-size:3.2rem;line-height:0.8;
+  padding:0.1rem 0.35rem 0 0;color:var(--brick);font-weight:500;}
+.hindi{font-family:'Spectral',serif;font-style:italic;color:var(--indigo);}
+.part-open{text-align:center;padding:11vh 6vw;}
+.part-open .num{font-family:'Spectral',serif;font-style:italic;font-size:1rem;color:var(--brick);margin-bottom:0.6rem;}
+.part-open h2{font-family:'Spectral',serif;font-weight:500;font-size:clamp(2rem,6vw,3.2rem);}
+.part-open .gloss{margin-top:1rem;font-family:'Spectral',serif;font-style:italic;color:var(--ink-soft);}
+.title-leaf{text-align:center;padding:14vh 6vw 12vh;}
+.title-leaf .kicker{font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.6rem;}
+.title-leaf h1{font-family:'Spectral',serif;font-weight:500;font-size:clamp(2.6rem,8vw,4.4rem);line-height:1.18;}
+.title-leaf h1 .a{color:var(--brick);} .title-leaf h1 .b{color:var(--saffron);} .title-leaf h1 .c{color:var(--indigo);}
+.title-leaf .sub{margin-top:1.6rem;font-family:'Spectral',serif;font-style:italic;font-size:1.1rem;color:var(--ink-soft);}
+.toc{max-width:640px;margin:0 auto;padding:6vh 6vw 10vh;}
+.toc .kicker{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.4rem;text-align:center;}
+.toc-part{font-family:'Spectral',serif;font-style:italic;color:var(--brick);font-size:0.95rem;margin:1.4rem 0 0.5rem;}
+.toc-row{display:flex;justify-content:space-between;font-size:0.92rem;color:var(--ink-soft);
+  padding:0.35rem 0;border-bottom:1px dotted rgba(42,32,20,0.2);}
+.toc-row span:first-child{color:var(--ink);}
+.scatter{position:relative;height:320px;margin:0.5rem 0 2rem;}
+.scatter span{position:absolute;font-size:0.72rem;padding:5px 10px;border:1px solid rgba(42,32,20,0.22);
+  border-radius:20px;color:var(--ink-soft);background:rgba(255,252,240,0.28);white-space:nowrap;}
+.sdg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:420px;margin:0 auto 1.6rem;}
+.sdg-chip{aspect-ratio:1;border:1px solid var(--ink-soft);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:'Spectral',serif;font-size:0.7rem;color:var(--ink-soft);}
+.sdg-chip.on{background:var(--saffron);color:var(--paper);border-color:var(--saffron);font-weight:500;}
+.bowl-wrap{display:flex;justify-content:center;margin:1rem 0 1.6rem;}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 1.4rem;max-width:460px;margin:0 auto 2rem;}
+.legend-row{display:flex;align-items:baseline;gap:0.5rem;font-size:0.86rem;color:var(--ink-soft);}
+.legend-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-bottom:1px;}
+.legend-row b{color:var(--ink);font-weight:500;}
+.epilogue-tag{text-align:center;font-family:'Spectral',serif;font-style:italic;color:var(--brick);
+  font-size:0.85rem;letter-spacing:0.04em;margin-top:2.4rem;}
+.icon-row{display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap;margin:0.5rem 0 2rem;}
+.icon-row .item{text-align:center;width:74px;}
+.icon-row .item svg{width:44px;height:44px;}
+.icon-row .item span{display:block;margin-top:0.5rem;font-family:'Spectral',serif;font-style:italic;
+  font-size:0.78rem;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<div class="leaf title-leaf">
+  <div class="kicker">a book in four parts</div>
+  <h1><span class="a">bhola</span>, <span class="b">bhala</span>, <span class="c">bhula</span></h1>
+  <div class="sub">how the innocent forget their way &mdash; and the thread that leads back</div>
+</div>
+
+<div class="toc">
+  <div class="kicker">contents</div>
+  <div class="toc-part">prologue</div>
+  <div class="toc-row"><span>the first light</span><span>01</span></div>
+  <div class="toc-part">part one &middot; bhola</div>
+  <div class="toc-row"><span>small hinges</span><span>02</span></div>
+  <div class="toc-row"><span>the widening world</span><span>03</span></div>
+  <div class="toc-row"><span>the endless list</span><span>04</span></div>
+  <div class="toc-row"><span>a weight before it's earned</span><span>05</span></div>
+  <div class="toc-row"><span>the twin engine</span><span>06</span></div>
+  <div class="toc-part">part two &middot; bhala</div>
+  <div class="toc-row"><span>the achiever</span><span>07</span></div>
+  <div class="toc-row"><span>the elder</span><span>08</span></div>
+  <div class="toc-row"><span>the guide with no map</span><span>09</span></div>
+  <div class="toc-row"><span>the puppet and the pulpit</span><span>10</span></div>
+  <div class="toc-row"><span>the sharpest mind</span><span>11</span></div>
+  <div class="toc-row"><span>the three egos</span><span>12</span></div>
+  <div class="toc-row"><span>the menu and the food</span><span>13</span></div>
+  <div class="toc-row"><span>the miracle chaser</span><span>14</span></div>
+  <div class="toc-row"><span>the three cages</span><span>15</span></div>
+  <div class="toc-row"><span>the one who quit the game</span><span>16</span></div>
+  <div class="toc-row"><span>the one who rose</span><span>17</span></div>
+  <div class="toc-part">part three &middot; bhula</div>
+  <div class="toc-row"><span>the forgetting</span><span>18</span></div>
+  <div class="toc-row"><span>entertainment first</span><span>19</span></div>
+  <div class="toc-row"><span>the comfort of certainty</span><span>20</span></div>
+  <div class="toc-row"><span>the deadline the world set for itself</span><span>21</span></div>
+  <div class="toc-part">part four &middot; the thread back</div>
+  <div class="toc-row"><span>the mirror people flinch from</span><span>22</span></div>
+  <div class="toc-row"><span>no one is confronted home</span><span>23</span></div>
+  <div class="toc-row"><span>the mirror, held sideways</span><span>24</span></div>
+  <div class="toc-row"><span>the five-step protocol</span><span>25</span></div>
+  <div class="toc-row"><span>the shadow made conscious</span><span>26</span></div>
+  <div class="toc-row"><span>the seed, planted quietly</span><span>27</span></div>
+  <div class="toc-row"><span>who is lost, and who has lost</span><span>28</span></div>
+  <div class="toc-part">closing</div>
+  <div class="toc-row"><span>the lantern was never lost</span><span>29</span></div>
+  <div class="toc-row"><span>epilogue &middot; the bhel of it</span><span>30</span></div>
+  <div class="toc-row"><span>five sounds, no reading required</span><span>31</span></div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>prologue</span><span>01</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--brick)" stroke-width="1.6">
+      <circle cx="30" cy="30" r="16"/><circle cx="30" cy="30" r="3" fill="var(--brick)" stroke="none"/>
+      <path d="M30 8 L30 2 M30 58 L30 52 M8 30 L2 30 M58 30 L52 30 M13 13 L9 9 M47 47 L51 51 M47 13 L51 9 M13 47 L9 51"/>
+    </svg>
+  </div>
+  <div class="headline">the first <em>light</em></div>
+  <div class="body-text">
+  <p><span class="drop">E</span>very person arrives whole. No fear yet, no filter, no wound &mdash; only an open eye meeting an open world. This is <span class="hindi">bhola</span>: unguarded, untested, entire.</p>
+  <p>Nobody is born lost. Losing is something that happens after. And it happens so quietly that the one it happens to is usually the last to notice &mdash; because the world he is losing himself in is, itself, filled with wonders. That is what makes it so easy. Nothing about it looks like a trap.</p>
+  <p>This book follows many people, not one, and one civilization trying to keep a promise to itself. Children and elders, achievers and the achieved-for, journalists and ministers, the loud and the deliberately unseen. Different streams, different rivers &mdash; but the same water.</p>
+  </div>
+</div>
+
+<div class="leaf part-open">
+  <div class="num">part one</div>
+  <h2>bhola</h2>
+  <div class="gloss">the innocent &mdash; how the drift begins</div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter one</span><span>02</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--indigo)" stroke-width="1.6">
+      <rect x="14" y="12" width="32" height="36" rx="1"/><path d="M14 20 L4 17 M14 40 L4 43"/>
+      <circle cx="14" cy="30" r="1.6" fill="var(--indigo)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">small <em>hinges</em></div>
+  <div class="body-text">
+  <p><span class="drop">A</span> door does not fall open. It swings on a hinge no wider than a thumb. So does a life. One skipped morning. One scroll that becomes an hour. One "just this once."</p>
+  <p>Nothing dramatic happens on the day a life turns &mdash; that is exactly why it works. Attention goes first. Then focus. Then the plan for the day. Then, if the pattern repeats long enough, the routines go, then the habits, then the inner instincts that once knew, without thinking, which way was home.</p>
+  <p>Repeat that for a few years and a person loses the entire track of their life without ever making one dramatic wrong turn. Only many small right-seeming ones.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter two</span><span>03</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--saffron)" stroke-width="1.6">
+      <circle cx="14" cy="16" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="46" cy="18" r="2"/>
+      <circle cx="18" cy="32" r="2"/><circle cx="34" cy="28" r="2"/><circle cx="48" cy="36" r="2"/>
+      <circle cx="24" cy="46" r="2"/><circle cx="40" cy="48" r="2"/>
+      <circle cx="30" cy="30" r="4" fill="var(--saffron)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">the widening <em>world</em></div>
+  <div class="body-text">
+  <p><span class="drop">T</span>here has never been more to lose yourself in. A world sharing knowledge at a scale too large to hold in one mind, offering something new every few seconds, engineered so that looking away is the hard choice and losing focus is the easy one.</p>
+  <p>Getting lost has never been so easy. Billions of people do it every single day &mdash; not because they are weak, but because the environment itself is built for drift. The signal was never the problem. The absence of a filter is.</p>
+  <p>And the sharpest trap of all is the belief that a good filter, once built, keeps you found forever. It doesn't. The moment you think you have arrived is the moment you stop watching the road.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter three</span><span>04</span></div>
+  <div class="headline">the endless <em>list</em></div>
+  <div class="scatter">
+    <span style="top:4%;left:6%;transform:rotate(-4deg);">gold investment for mother</span>
+    <span style="top:2%;left:52%;transform:rotate(3deg);">bank loan interest calculator</span>
+    <span style="top:16%;left:26%;transform:rotate(2deg);">watch charging solutions</span>
+    <span style="top:14%;left:70%;transform:rotate(-3deg);">iOS vs Android features</span>
+    <span style="top:28%;left:4%;transform:rotate(3deg);">sunlight cooking temperature</span>
+    <span style="top:30%;left:44%;transform:rotate(-2deg);">solar living diagram</span>
+    <span style="top:26%;left:76%;transform:rotate(4deg);">battery tech from lithium</span>
+    <span style="top:42%;left:16%;transform:rotate(-3deg);">vector image creation guide</span>
+    <span style="top:44%;left:58%;transform:rotate(2deg);">AI ethics guidance</span>
+    <span style="top:56%;left:2%;transform:rotate(2deg);">child protection advice</span>
+    <span style="top:58%;left:36%;transform:rotate(-4deg);">Linux management, wealth</span>
+    <span style="top:54%;left:72%;transform:rotate(3deg);">religious assets ranked</span>
+    <span style="top:70%;left:12%;transform:rotate(-2deg);">30-day brain rewiring</span>
+    <span style="top:72%;left:50%;transform:rotate(2deg);">shopping search methods</span>
+    <span style="top:68%;left:80%;transform:rotate(-3deg);">provident fund returns</span>
+    <span style="top:84%;left:8%;transform:rotate(3deg);">massive poster prompt</span>
+    <span style="top:86%;left:40%;transform:rotate(-2deg);">rapid mobility vision</span>
+    <span style="top:82%;left:68%;transform:rotate(2deg);">elderly scarcity, hoarding</span>
+  </div>
+  <div class="body-text">
+  <p><span class="drop">T</span>his is a real page, more or less &mdash; a small sample of what one open mind can pass through in a single sitting: money, gadgets, ethics, mobility, scripture, the brain, the elderly, a child's safety, all tangled together with equal weight and no order between them.</p>
+  <p>None of it is trivial. That is exactly the trouble. Every one of these threads deserves real attention, and a mind built to give real attention to only a few things at a time is being asked, quietly and constantly, to give a little to all of them. Losing the thread here does not feel like losing. It feels like staying informed.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter four</span><span>05</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--plum)" stroke-width="1.6">
+      <circle cx="30" cy="16" r="6"/><path d="M22 46 Q30 30 38 46"/>
+      <path d="M14 22 L46 22" stroke-dasharray="2 3"/>
+    </svg>
+  </div>
+  <div class="headline">a weight before it's <em>earned</em></div>
+  <div class="body-text">
+  <p><span class="drop">A</span> child who gets lost early finds it far harder, later, to gather momentum. Not because childhood is fragile, but because the world waiting for that child is already full &mdash; full of confusion, of shining distractions, of pressure to perform before there is anything solid yet to perform from.</p>
+  <p>Two roads lead to the same fog: too much pressure to achieve, or too much permission to disappear into worldly attraction. Either way, the question a generation is quietly asked stops being <em>what makes you feel fully alive</em> and becomes only <em>what will you become</em>.</p>
+  <p>What a child needs is not more direction. It is unstructured time &mdash; time to get lost in the real world, not the engineered one, and learn, safely, how to find the way back. That is the one skill no curriculum teaches and every life eventually requires.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter five</span><span>06</span></div>
+  <div class="roundel two">
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--brick)" stroke-width="1.6"><path d="M20 4 L26 16 L38 18 L29 26 L31 38 L20 32 L9 38 L11 26 L2 18 L14 16 Z"/><path d="M14 34 Q20 26 26 34" opacity="0.5"/></svg></div>
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--indigo)" stroke-width="1.6"><rect x="10" y="6" width="20" height="30" rx="4"/><circle cx="20" cy="14" r="2" fill="var(--indigo)" stroke="none"/><circle cx="20" cy="22" r="2" fill="var(--indigo)" stroke="none"/><circle cx="20" cy="30" r="2" fill="var(--indigo)" stroke="none"/></svg></div>
+  </div>
+  <div class="headline">the twin <em>engine</em></div>
+  <div class="body-text">
+  <p><span class="drop">T</span>wo forces raise the next generation, and they pull in the same direction without ever shaking hands. The first is the trophy: worth measured in a number, a rank, a follower count, taught from age six that the self is only as good as its last result. The second is the portal: a pocket-sized doorway to infinite novelty, where every alert and every scroll offers stimulation without ever quite offering satisfaction.</p>
+  <p>Pop the trophy and the identity built on it collapses, because it was never told who it was apart from what it had done. Sit the portal-child in a quiet room with nothing to chase and nothing to win, and what surfaces is not peace but a small, nameless dread &mdash; because stillness was never practiced, only interrupted.</p>
+  <p>Together these two forces produce something stranger than failure: people exhausted from performing, yet terrified of silence. Brilliant at doing. Untrained at simply existing.</p>
+  </div>
+</div>
+
+<div class="leaf part-open">
+  <div class="num">part two</div>
+  <h2>bhala</h2>
+  <div class="gloss">those who meant well &mdash; a gallery of different falls</div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter six</span><span>07</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--brick)" stroke-width="1.6">
+      <path d="M30 10 L30 34 M18 22 L30 34 L42 22"/><circle cx="30" cy="44" r="5"/>
+    </svg>
+  </div>
+  <div class="headline">the <em>achiever</em></div>
+  <div class="body-text">
+  <p><span class="drop">H</span>e started for love of the craft &mdash; the quiet satisfaction of doing a thing well. Somewhere along the way, the applause arrived, and it felt so good that he began, without noticing, to work for the sound of it instead of the work itself.</p>
+  <p>Recognition is a reward that keeps needing to be bigger. It is not that he became a worse person. It is that the goal quietly swapped places with the by-product, and by the time he noticed, he could no longer tell which one he had ever actually wanted.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter seven</span><span>08</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--leaf)" stroke-width="1.6">
+      <circle cx="30" cy="16" r="7"/><path d="M14 48 Q30 26 46 48"/>
+    </svg>
+  </div>
+  <div class="headline">the <em>elder</em></div>
+  <div class="body-text">
+  <p><span class="drop">H</span>e did almost everything right. Raised a family, kept his word, showed up. And still, one small confusion &mdash; a belief never questioned, a boundary never re-examined &mdash; repeated quietly for decades, was enough to carry him gently off course.</p>
+  <p>This is the hardest case to explain, because it proves that getting lost has nothing to do with how much a person has already gotten right. Even the best of the best can be deviated, given enough time and enough silence around one small thing.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter eight</span><span>09</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--indigo)" stroke-width="1.6">
+      <rect x="12" y="16" width="36" height="26" rx="1"/><path d="M12 24 L48 24"/>
+      <circle cx="20" cy="20" r="1.4" fill="var(--indigo)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">the guide with no <em>map</em></div>
+  <div class="body-text">
+  <p><span class="drop">H</span>e was handed a microphone before anyone handed him a compass. No one taught him what the goal of his work should be, so nobody can fairly ask him why he never reached it. Wherever the crowd's attention drifted, he drifted with it, because that was the only compass he was ever given.</p>
+  <p>It would be easy to call this a moral failure. It is closer to an inherited one &mdash; a whole profession that forgot, generations ago, to hand its newest members a reason.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter nine</span><span>10</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--slate)" stroke-width="1.6">
+      <circle cx="30" cy="14" r="6"/>
+      <path d="M22 20 L14 40 M38 20 L46 40 M30 20 L30 40"/>
+      <path d="M14 40 L46 40"/>
+    </svg>
+  </div>
+  <div class="headline">the puppet and the <em>pulpit</em></div>
+  <div class="body-text">
+  <p><span class="drop">M</span>ost of those given the pulpit of public attention were never handed a rulebook: no shared ethic, no oath, no council whose word actually holds them. So they sway with whoever is pulling closest &mdash; power, money, a passing crowd &mdash; and calling that betrayal does not quite land, because you cannot betray a standard you were never given.</p>
+  <p>Here is the something else the anger misses: it is not that all of them are the same. Some genuinely risk their safety for a true story, and folding them into "all of them are lost" insults exactly the people worth defending. The fair answer holds two things at once &mdash; the diagnosis is largely right, and the exceptions still matter.</p>
+  <p>Shouting at the puppet does not reach the hand that isn't there. Teaching a whole new generation to read the strings does.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter ten</span><span>11</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--saffron)" stroke-width="1.6">
+      <path d="M30 4 C18 14 18 26 30 40 C42 26 42 14 30 4Z"/><circle cx="30" cy="16" r="2.4"/>
+    </svg>
+  </div>
+  <div class="headline">the sharpest <em>mind</em></div>
+  <div class="body-text">
+  <p><span class="drop">H</span>e overdeveloped his intellect and underdeveloped his presence. He got trapped in his own head, and the head is a terrible place to live alone. He can dissect a river in extraordinary detail &mdash; its speed, its salts, its history &mdash; and still forget, entirely, to swim in it.</p>
+  <p>Cognition is not the problem. It never was. The problem begins the moment a person mistakes the map they are so good at drawing for the territory they were meant to be living in.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter eleven</span><span>12</span></div>
+  <div class="roundel two">
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--brick)" stroke-width="1.6"><circle cx="16" cy="16" r="9"/><circle cx="24" cy="16" r="9"/><circle cx="20" cy="24" r="9"/></svg></div>
+  </div>
+  <div class="headline">the three <em>egos</em></div>
+  <div class="body-text">
+  <p><span class="drop">S</span>harpness became the god of the age, and worth quietly became sharpness. Out of that came three small egos that grew large: the ego of knowledge, which turns every conversation into a rehearsal for a rebuttal; the ego of status, which performs feeling instead of having it, because feeling is slow and unimpressive; the ego of self-esteem, which cannot admit an error without believing itself lesser for it.</p>
+  <p>Each of the three is a wall built to protect a different room, and all three walls face inward. A person can become so well defended that no one, including himself, can get in &mdash; he analyzes the people he loves instead of holding them, and calls the distance clarity.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twelve</span><span>13</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--plum)" stroke-width="1.6">
+      <rect x="14" y="10" width="32" height="24" rx="1"/><path d="M14 18 L46 18 M20 24 L40 24"/>
+      <path d="M22 42 L38 42 M30 34 L30 42"/>
+    </svg>
+  </div>
+  <div class="headline">the menu and the <em>food</em></div>
+  <div class="body-text">
+  <p><span class="drop">A</span> plan is a menu: it tells you what to order, how to ask, when to eat. A whole life can be spent studying that menu &mdash; its categories, its fine print, its font &mdash; and never once taste the meal it was only ever pointing toward.</p>
+  <p>This is not an argument against planning. It is a warning about where planning quietly turns into a substitute for living. Use the what, the how, and the why to prepare the next five minutes; then set the menu down, and eat with your fingers, your breath, your whole undivided attention.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter thirteen</span><span>14</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--saffron)" stroke-width="1.6">
+      <path d="M20 20 Q30 6 40 20" /><circle cx="30" cy="30" r="10"/><path d="M22 44 L38 44"/>
+    </svg>
+  </div>
+  <div class="headline">the miracle <em>chaser</em></div>
+  <div class="body-text">
+  <p><span class="drop">O</span>ne monk could read minds and levitate, and he was forbidden by his own teacher from ever showing it to a stranger &mdash; because a wonder does not build faith, it builds appetite. It teaches an audience to chase the display and never quite arrive at the substance the display was pointing toward.</p>
+  <p>The same hunger reaches spiritual circles as easily as it reaches boardrooms: a new hierarchy of who has the most powers, who has awakened the furthest, who can astonish the room. Chasing miracles is not so different from chasing applause &mdash; both grind a good person down for an audience they never needed in the first place.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter fourteen</span><span>15</span></div>
+  <div class="roundel two">
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--brick)" stroke-width="1.6"><rect x="4" y="4" width="32" height="32" rx="2"/></svg></div>
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--indigo)" stroke-width="1.6"><rect x="8" y="8" width="24" height="24" rx="2"/></svg></div>
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--saffron)" stroke-width="1.6"><rect x="12" y="12" width="16" height="16" rx="2"/></svg></div>
+  </div>
+  <div class="headline">the three <em>cages</em></div>
+  <div class="body-text">
+  <p><span class="drop">F</span>or as long as there have been humans, the species has been rended between three cages: the body, which asks for pleasure and safety; the mind, which asks for mastery and status; the spirit, which asks for wonder and transcendence. Escape one, and the very same hunger simply finds the next locked door.</p>
+  <p>Chase the body's pleasures long enough and a person goes hollow. Chase the mind's mastery long enough and a person goes arrogant. Chase the spirit's miracles long enough &mdash; swap the tie for a saffron thread &mdash; and a person goes delusional, performing awakening for an audience instead of resting in it.</p>
+  <p>No single institution tends the whole canvas. Governments feed the body. Universities sharpen the mind. Faiths tend the spirit. Nobody's job is the whole person &mdash; so the whole person keeps falling through the gap between three well-funded departments.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter fifteen</span><span>16</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--leaf)" stroke-width="1.6">
+      <path d="M12 40 Q30 44 48 40" /><circle cx="20" cy="20" r="3"/><circle cx="40" cy="16" r="2.4"/>
+      <path d="M20 20 Q30 30 20 40 M40 16 Q30 26 40 40" stroke-dasharray="1.5 3" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="headline">the one who quit the <em>game</em></div>
+  <div class="body-text">
+  <p><span class="drop">S</span>he brews tea. Listens to birds. Holds space for whoever walks in. By every visible measure she is unrecognized, and she is not failing at the game &mdash; she has simply seen that it was a kind of hallucination, and stepped outside it. Quit a game and you do not get its trophy. That is not a loss. That is what the others, still playing, mistake for one.</p>
+  <p>Cognition is a doorway; awareness is the one who walks through it. She uses her mind to navigate, the way a boatman reads a river, without ever stepping in and drowning. Society calls this unproductive, because society measures worth on a horizontal plane &mdash; output, rank, applause. She is standing on a different plane entirely, one where depth cannot be measured with a ruler built for length.</p>
+  <p>She is not the exception that proves everyone else is lost. She is the reminder that the measuring instrument itself &mdash; status, output, applause &mdash; was always a broken ruler for the thing that actually matters. She is the root. The rest of the visible tree is only fruit.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter sixteen</span><span>17</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--brick)" stroke-width="1.6">
+      <circle cx="30" cy="30" r="14"/><path d="M22 30 L38 30 M30 22 L30 38"/>
+    </svg>
+  </div>
+  <div class="headline">the one who <em>rose</em></div>
+  <div class="body-text">
+  <p><span class="drop">M</span>ore wealth. More knowledge. More rank. Every rung of the ladder was supposed to bring more clarity, and instead each one brought a little more fog, because a rising person keeps changing the ground they stand on. Old coordinates stop fitting a person who is no longer standing where they used to be.</p>
+  <p>Even organizations do this. A company with a perfect founding vision can lose it entirely once it succeeds, because a vision without renewal quietly becomes a monument instead of a compass.</p>
+  </div>
+</div>
+
+<div class="leaf part-open">
+  <div class="num">part three</div>
+  <h2>bhula</h2>
+  <div class="gloss">the forgetting &mdash; how the fog thickens</div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter seventeen</span><span>18</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--ink-soft)" stroke-width="1.6">
+      <path d="M30 6 L54 30 L30 54 L6 30 Z" opacity="0.4"/><path d="M30 16 L44 30 L30 44 L16 30 Z"/>
+      <circle cx="30" cy="30" r="2.4" fill="var(--ink-soft)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">the <em>forgetting</em></div>
+  <div class="body-text">
+  <p><span class="drop">T</span>his is not a fall. It is a fog. Entertainment first, because it asks nothing of anyone. Then a small intoxication, because reality has begun to ask too much. Then illusion, then hallucination, then a delusion so complete it feels, from inside, like clarity.</p>
+  <p><span class="hindi">Bhula</span> does not mean foolish. It means the good person simply stopped remembering the way. And a person who has forgotten cannot be blamed the way a person who never knew can be forgiven &mdash; they are not the same kind of lost.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter eighteen</span><span>19</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--plum)" stroke-width="1.6">
+      <rect x="14" y="14" width="32" height="24" rx="2"/><path d="M22 44 L38 44 M30 38 L30 44"/>
+    </svg>
+  </div>
+  <div class="headline"><em>entertainment</em> first</div>
+  <div class="body-text">
+  <p><span class="drop">I</span>t is always entertainment first, never intoxication first. Entertainment is the polite doorway &mdash; it asks nothing, judges nothing, demands nothing back. It is only later, once the doorway has been used enough times, that the room behind it starts asking for more: a stronger version of the same relief.</p>
+  <p>This is why even wonders can mislead. A miracle does not create faith &mdash; it creates appetite. It teaches people to chase the show, and never quite arrive at the substance the show was only ever pointing toward.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter nineteen</span><span>20</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--brick)" stroke-width="1.6">
+      <circle cx="30" cy="26" r="12"/><path d="M22 26 Q30 34 38 26" /><path d="M30 42 L30 50 M22 50 L38 50"/>
+    </svg>
+  </div>
+  <div class="headline">the comfort of <em>certainty</em></div>
+  <div class="body-text">
+  <p><span class="drop">O</span>f all the fogs, this is the thickest, because it feels like the opposite of being lost. Certainty is the mind's way of closing a door that should have stayed open. It says: <em>I have already arrived, there is nothing more to check.</em></p>
+  <p>Even fulfillment does not automatically dissolve this. A person can be comfortable, resourced, safe from every practical want, and still cling fiercely to being right &mdash; because the fear was never really about survival. It was about being wrong. That deeper clinging remains long after every other need has been met.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty</span><span>21</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--saffron)" stroke-width="1.6">
+      <path d="M20 8 L20 30 L10 46 L50 46 L40 30 L40 8" />
+      <path d="M16 8 L44 8" />
+      <path d="M23 34 L37 34" />
+    </svg>
+  </div>
+  <div class="headline">the deadline the world set for <em>itself</em></div>
+  <div class="sdg-grid">
+    <div class="sdg-chip on">1</div><div class="sdg-chip on">2</div><div class="sdg-chip">3</div><div class="sdg-chip on">4</div><div class="sdg-chip">5</div><div class="sdg-chip">6</div>
+    <div class="sdg-chip">7</div><div class="sdg-chip on">8</div><div class="sdg-chip">9</div><div class="sdg-chip">10</div><div class="sdg-chip on">11</div><div class="sdg-chip">12</div>
+    <div class="sdg-chip">13</div><div class="sdg-chip">14</div><div class="sdg-chip on">15</div><div class="sdg-chip">16</div><div class="sdg-chip on">17</div>
+  </div>
+  <div class="body-text">
+  <p><span class="drop">I</span>n 2015 the world wrote itself seventeen promises and gave itself until 2030 to keep them: no one hungry, no one without clean water, a livable climate, dignified work, real peace. For one brief moment, humanity remembered itself clearly enough to write the memory down with a deadline attached.</p>
+  <p>The deadline is close now, and by the world's own accounting many of the seventeen are drifting off pace &mdash; not from one villain, but from the very fog this whole book has been describing, only at civilizational scale. Attention captured elsewhere. Leaders trapped in the sunk cost of decisions they cannot admit were wrong. Certainty mistaken for progress. A country, a company, a species can all be <span class="hindi">bhula</span> together, and the forgetting is never announced. It simply stops being the first thing anyone checks each morning.</p>
+  <p>And the same thread applies at this size as at any other. No nation is confronted into keeping a promise by shame. It is the small working proof &mdash; one village, one city, one budget line that actually holds &mdash; that still speaks louder than any summit.</p>
+  </div>
+</div>
+
+<div class="leaf part-open">
+  <div class="num">part four</div>
+  <h2>the thread back</h2>
+  <div class="gloss">not confrontation &mdash; recognition</div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-one</span><span>22</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--slate)" stroke-width="1.6">
+      <rect x="16" y="12" width="28" height="36" rx="1"/>
+      <path d="M16 24 L28 30 L44 18 M16 40 L44 34" stroke-dasharray="1.6 3"/>
+    </svg>
+  </div>
+  <div class="headline">the mirror people <em>flinch</em> from</div>
+  <div class="body-text">
+  <p><span class="drop">T</span>here is a reason confrontation almost never works, and it is not stubbornness. When a belief a person has built their identity on is challenged directly, the mind treats it the way the body treats a physical threat &mdash; a flinch first, a defense second, reasoning a distant third. The discomfort of holding a threatened belief next to the evidence against it has a name: cognitive dissonance.</p>
+  <p>The mind rarely resolves that discomfort by changing the belief. It resolves it by discrediting whoever delivered the evidence. This is not a flaw unique to kings or gurus or the quietly confused elder. It is close to a universal setting: identity is built on consistency, and consistency, once threatened, is defended like territory.</p>
+  <p>Knowing this changes what kindness looks like. Avoiding direct confrontation is not weakness. It is accuracy. The story, the mirror, the small proof &mdash; none of these are soft options. They are simply the only doors that do not trigger the alarm.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-two</span><span>23</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--brick)" stroke-width="1.6">
+      <path d="M10 48 Q30 10 50 48" stroke-dasharray="3 4"/>
+      <circle cx="10" cy="48" r="2" fill="var(--brick)" stroke="none"/><circle cx="50" cy="48" r="2" fill="var(--indigo)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">no one is <em>confronted</em> home</div>
+  <div class="body-text">
+  <p><span class="drop">Y</span>ou do not shout a lost person back onto the path. Tell someone directly that they are wrong, and you become the enemy they must now defend against &mdash; not because they are cruel, but because admitting the error would mean losing the identity they built on top of it.</p>
+  <p>The old court advisor knew this. He never told the king he had erred. He told a story about a different king, in a different land, facing a strangely familiar problem &mdash; and let the listener find the resemblance himself. A truth that arrives as your own realization can be kept. A truth thrown at you is only ever dodged.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-three</span><span>24</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--indigo)" stroke-width="1.6">
+      <rect x="20" y="10" width="20" height="30" rx="10"/><path d="M20 25 L40 25"/>
+    </svg>
+  </div>
+  <div class="headline">the mirror, held <em>sideways</em></div>
+  <div class="body-text">
+  <p><span class="drop">A</span>sk someone what they would advise a stranger to do in their exact situation, and they will usually give the right answer at once &mdash; because it is no longer about them. Show two outcomes side by side without naming which is theirs, and let them ask the question themselves. Try the smallest possible version of a change, reversible, low-stakes, and let the result speak in a language no argument ever could.</p>
+  <p>None of this forces anyone. All of it simply removes the one thing that makes people dig in: the feeling of being cornered.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-four</span><span>25</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--leaf)" stroke-width="1.6">
+      <circle cx="14" cy="30" r="4"/><circle cx="26" cy="30" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="50" cy="30" r="4"/>
+      <path d="M14 30 L50 30" stroke-dasharray="1.5 3" opacity="0.5"/><circle cx="14" cy="30" r="1.4" fill="var(--leaf)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">the five-step <em>protocol</em></div>
+  <div class="body-text">
+  <p><span class="drop">I</span>f the thread back has to work at the scale of a whole village, or a whole nation, it cannot depend on reaching each person one at a time. It has to be simple enough that anyone, anywhere, with almost no budget, can run it themselves.</p>
+  <p><strong>The public pause</strong> &mdash; one quiet minute, marked by nothing more than a circle drawn on the ground and a sign asking for sixty seconds of breath. No creed required.
+  <br><strong>The local listener</strong> &mdash; one ordinary person per neighbourhood, trained only to listen without judging or advising. Loneliness shrinks before advice ever gets the chance to.
+  <br><strong>The shared rhythm</strong> &mdash; one bell, once an hour, at the bus stand or the fair. Everyone pauses for three seconds together, and the line between "I" and "you" softens without a word.
+  <br><strong>The skeptic's door</strong> &mdash; a simple heart-rate band for the person who trusts data more than words. Let the evidence come from their own body, not from anyone's belief.
+  <br><strong>The transparent dashboard</strong> &mdash; a plain board showing what changed: how many paused, how many were heard, how many said their worry eased. Trust follows visible proof, not promises.</p>
+  <p>None of the five steps ask anyone to believe anything. They only ask for sixty seconds, an ear, a bell, a band, a board &mdash; <span class="hindi">bas beej bona hai</span>, as the original protocol put it: all there is to do is plant the seed.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-five</span><span>26</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--slate)" stroke-width="1.6">
+      <path d="M30 8 A22 22 0 0 1 30 52 A11 11 0 0 1 30 30 A11 11 0 0 0 30 8 Z"/>
+      <circle cx="30" cy="19" r="2.4" fill="var(--slate)" stroke="none"/>
+      <circle cx="30" cy="41" r="2.4" fill="none"/>
+    </svg>
+  </div>
+  <div class="headline">the shadow made <em>conscious</em></div>
+  <div class="body-text">
+  <p><span class="drop">O</span>ne does not become whole by imagining oneself already in the light. Wholeness comes from making the dark parts conscious &mdash; the fear, the envy, the buried mistake &mdash; not by erasing them, but by finally looking straight at them. Every stage of a life brings its own honest crisis, and the crisis is not the obstacle to growth. It is the crucible growth happens inside.</p>
+  <p>This is the deepest form of the thread back: not comfort, not fulfillment, not the absence of struggle, but the willingness to turn and face exactly what one has been avoiding, and call it by its true name.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-six</span><span>27</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--leaf)" stroke-width="1.6">
+      <circle cx="30" cy="30" r="4" fill="var(--leaf)" stroke="none"/>
+      <path d="M30 30 Q40 22 46 30 Q40 38 30 30 Q20 22 14 30 Q20 38 30 30"/>
+    </svg>
+  </div>
+  <div class="headline">the <em>seed</em>, planted quietly</div>
+  <div class="body-text">
+  <p><span class="drop">S</span>ometimes, even the gentlest mirror is refused. The path forward then is not confrontation and not surrender. It is to plant the good idea in one small corner, with whatever resources are already at hand, and let it grow until its results are undeniable &mdash; then simply invite the person to come and see for themselves.</p>
+  <p>Success does not need anyone's permission to be persuasive. If the door stays closed at the top, the same seed can still be planted lower, sideways, elsewhere. One stubborn door cannot stop the rain from reaching the rest of the field.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>chapter twenty-seven</span><span>28</span></div>
+  <div class="roundel two">
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--brick)" stroke-width="1.6"><path d="M20 6 L20 34 M20 34 L12 26 M20 34 L28 26"/></svg></div>
+    <div class="r"><svg viewBox="0 0 40 40" fill="none" stroke="var(--leaf)" stroke-width="1.6"><path d="M20 34 L20 6 M20 6 L12 14 M20 6 L28 14"/></svg></div>
+  </div>
+  <div class="headline">who is <em>lost</em>, and who has <em>lost</em></div>
+  <div class="body-text">
+  <p><span class="drop">T</span>hese sound like the same question. They are opposites. A <em>loser</em>, in the word the world actually uses, is someone measured against a scoreboard and found short of it &mdash; a verdict about outcome. Someone who is <em>lost</em> has not been judged at all. They have simply misplaced their direction. One is a sentence. The other is a location. This whole book has been about the second, mistaken again and again, by others and by the person themselves, for the first.</p>
+  <p>What actually goes missing is rarely knowledge itself &mdash; the knowledge usually survives, sitting exactly where it always was, searchable, nameable, one page away. What goes missing is the memory to return to it, and the will to apply what is already known. The library is not lost. The librarian simply forgot the way back to the shelf. That is the whole difference between losing knowledge and knowledge quietly ceasing to be used &mdash; the second is far more common, and far less noticed, than the first.</p>
+  <p>And <span class="hindi">bhala</span> was never a claim about outcome either. It names an intention that stayed clean even while the path wandered &mdash; the achiever who still, underneath the applause, loved the craft; the elder whose one confusion never touched the rest of a decent life; the guide who was simply never handed a compass. None of them are losers. All of them, for a while, were lost. The world's broken ruler cannot tell these two apart. This book has tried, chapter by chapter, to hand back the better instrument.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>closing</span><span>29</span></div>
+  <div class="roundel">
+    <svg viewBox="0 0 60 60" fill="none" stroke="var(--saffron)" stroke-width="1.6">
+      <path d="M22 54 L22 28 Q22 18 30 18 Q38 18 38 28 L38 54 Z"/><path d="M18 54 L42 54"/>
+      <path d="M30 18 L30 4" stroke-dasharray="1.5 3"/><circle cx="30" cy="2" r="2" fill="var(--saffron)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="headline">the lantern was never <em>lost</em></div>
+  <div class="body-text">
+  <p><span class="drop">G</span>etting lost is not a flaw in being human. It is the price of being free enough to wander in a world genuinely full of wonders. What was never lost, through any of it, was the light itself &mdash; only the memory of exactly where it stood.</p>
+  <p><span class="hindi">Bhola</span> did not need to be fixed. <span class="hindi">Bhala</span> did not need to be proven. <span class="hindi">Bhula</span> only ever needed to be reminded &mdash; gently, indirectly, in a story about someone else &mdash; of a path that, all along, was still there, still lit, still exactly where it had always been. And that is as true for one person as it is for a whole world still trying to keep the promises it made to itself.</p>
+  </div>
+</div>
+
+<div class="leaf">
+  <div class="folio"><span>epilogue</span><span>30</span></div>
+  <div class="headline">the <em>bhel</em> of it</div>
+  <div class="bowl-wrap">
+    <svg width="220" height="200" viewBox="0 0 220 200">
+      <ellipse cx="110" cy="150" rx="95" ry="34" fill="none" stroke="var(--ink-soft)" stroke-width="1.6"/>
+      <path d="M15 150 Q15 95 110 95 Q205 95 205 150" fill="none" stroke="var(--ink-soft)" stroke-width="1.6"/>
+      <g stroke-width="1.4" opacity="0.85">
+        <path d="M110 130 L110 100" stroke="var(--brick)"/>
+        <path d="M110 130 L138 112" stroke="var(--saffron)"/>
+        <path d="M110 130 L150 138" stroke="var(--leaf)"/>
+        <path d="M110 130 L128 158" stroke="var(--indigo)"/>
+        <path d="M110 130 L92 158" stroke="var(--plum)"/>
+        <path d="M110 130 L70 138" stroke="var(--slate)"/>
+        <path d="M110 130 L82 112" stroke="var(--brick)"/>
+      </g>
+      <path d="M110 130 L110 108 M104 114 L110 108 L116 114" stroke="var(--saffron)" stroke-width="1.8" fill="none">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="110" cy="130" r="4" fill="var(--saffron)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="legend">
+    <div class="legend-row"><span class="legend-dot" style="background:var(--brick);"></span><b>puffed rice</b> &mdash; bhola, the lightness before anything is added</div>
+    <div class="legend-row"><span class="legend-dot" style="background:var(--indigo);"></span><b>tamarind chutney</b> &mdash; bhula, the sour that arrives once things are forgotten</div>
+    <div class="legend-row"><span class="legend-dot" style="background:var(--leaf);"></span><b>sev</b> &mdash; bhala, the small crunch of decency that holds after everything soft has folded</div>
+    <div class="legend-row"><span class="legend-dot" style="background:var(--plum);"></span><b>onion, chili</b> &mdash; the widening world, sharp, everywhere, hard to leave out</div>
+    <div class="legend-row"><span class="legend-dot" style="background:var(--slate);"></span><b>coriander</b> &mdash; the thread back, a plain green finish, easy to miss, always there</div>
+    <div class="legend-row"><span class="legend-dot" style="background:var(--saffron);"></span><b>the tadka</b> &mdash; the one small moment of heat that wakes every ingredient up at once</div>
+  </div>
+  <div class="body-text">
+  <p><span class="drop">S</span>ay the title of this book quickly enough and it starts to sound like <span class="hindi">bhel</span> &mdash; the roadside mix of puffed rice, chutney, sev, onion, and a last hot spoon of tadka, none of which do anything alone, all of which become something only when tossed together at the right moment. That was never an accident of sound. A life is the same recipe: many small, separate, unremarkable things, thrown into one bowl, waiting for one moment of heat to wake them into flavor.</p>
+  <p>And since we are following the sound this far &mdash; three letters, <span class="hindi">B, H, E, L</span>, also belong to something enormous: Bharat Heavy Electricals Limited, the engineering giant that has wired power plants and grids across India for decades. Nothing more than a coincidence of spelling &mdash; and still a fitting one. Whether the work is a street cart or a power station, the real skill was never in any single wire or any single ingredient. It was in the wiring together: the tadka, the connection, the instant scattered parts remember they were always meant to carry one current, taste like one dish, walk one path.</p>
+  <p>That is the only awakening this book ever set out to offer &mdash; not a lecture, not a doctrine, just a tadka. A small, well-timed heat, dropped quietly into a bowl of ingredients that were good all along, so that for one moment, they can taste like themselves again.</p>
+  </div>
+  <div class="epilogue-tag">bhola &middot; bhala &middot; bhula &middot; bhel</div>
+</div>
+
+<div class="leaf" style="border-bottom:none;">
+  <div class="headline">five sounds, no <em>reading</em> required</div>
+  <div class="icon-row">
+    <div class="item">
+      <svg viewBox="0 0 60 60" fill="none" stroke="var(--brick)" stroke-width="1.8">
+        <circle cx="20" cy="24" r="7"/><path d="M20 31 Q34 34 44 44 M20 31 Q26 40 20 48"/>
+      </svg>
+      <span>bhola</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 60 60" fill="none" stroke="var(--leaf)" stroke-width="1.8">
+        <path d="M14 34 Q14 20 30 20 Q46 20 46 34" /><circle cx="30" cy="20" r="6"/>
+        <path d="M18 40 L18 34 M42 40 L42 34" opacity="0.6"/>
+      </svg>
+      <span>bhala</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 60 60" fill="none" stroke="var(--ink-soft)" stroke-width="1.8">
+        <path d="M14 30 Q22 20 30 30 Q38 40 46 30" stroke-dasharray="2 4"/>
+      </svg>
+      <span>bhula</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 60 60" fill="none" stroke="var(--saffron)" stroke-width="1.8">
+        <path d="M14 30 Q30 44 46 30 L46 40 Q30 52 14 40 Z"/>
+        <path d="M30 24 L30 14 M25 19 L30 14 L35 19"/>
+      </svg>
+      <span>bhel</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 60 60" fill="none" stroke="var(--indigo)" stroke-width="1.8">
+        <path d="M18 20 L18 38 Q18 46 30 46 Q42 46 42 38 L42 20"/><path d="M14 20 L46 20"/>
+      </svg>
+      <span>bhana</span>
+    </div>
+  </div>
+  <div class="body-text">
+  <p><span class="drop">Y</span>ou do not need to read this book to know it. Eat a plate of <span class="hindi">bhel</span> and taste the mixture become one dish on the tongue &mdash; the whole arc is right there, no chapter required. Watch an infant crawl, unhurried, fearless, wanting nothing yet &mdash; that is <span class="hindi">bhola</span>, complete, no character sketch required. Meet someone warm without performing it &mdash; that is <span class="hindi">bhala</span>, present, no gallery required. Notice, gently, a moment you meant to do something and simply did not remember to &mdash; that is <span class="hindi">bhula</span>, arriving exactly as quietly as it always does.</p>
+  <p>And there is a fifth companion, from the same shelf of sounds: <span class="hindi">bhana</span> &mdash; a vessel, a plain steel utensil, the one a kitchen is built around, used daily, never displayed, washed and returned to its place without ceremony. A <span class="hindi">bhana</span> carries the very food that becomes <span class="hindi">bhel</span>. It does not need to be understood to be useful. It only needs to be picked up, used, and put back &mdash; and the body it feeds grows a little stronger each time it is.</p>
+  <p>That is the entire method of this book, distilled to the size a memory can actually hold: <span class="hindi">bhola, bhala, bhula, bhel, bhana</span> &mdash; five sounds, five everyday moments, no literacy required. An old woman who has never held a book can still recognize a crawling grandchild, a bowl of bhel, a forgotten errand, a good neighbour, and the vessel she cooks in every single day. A small child who cannot yet read one line will still eat bhel, still crawl, still forget, still be <span class="hindi">bhala</span> without ever trying to be. The knowledge was never locked inside these pages. It was only ever waiting in the world, wearing five familiar names, for anyone &mdash; lettered or not, young or old &mdash; to notice it had been there all along.</p>
+  </div>
+</div>
+
+</body>
+</html>
