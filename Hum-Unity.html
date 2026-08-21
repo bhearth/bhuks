@@ -8,32 +8,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0e1226;
-    --panel:#171d3d;
-    --panel2:#1d244a;
+    --ink:#000000;
+    --panel:#121212;
+    --panel2:#1a1a1a;
     --gold:#c9a227;
     --gold-soft:#e8cd77;
-    --parchment:#f1e9d8;
-    --parchment-dim:#c7c0aa;
-    --sage:#79ab93;
-    --copper:#c17a4b;
-    --line:rgba(201,162,39,0.28);
-    --line-soft:rgba(241,233,216,0.12);
+    --parchment:#f6f1e0;
+    --parchment-dim:#d9d2ba;
+    --sage:#8ec2a7;
+    --copper:#d69568;
+    --line:rgba(201,162,39,0.32);
+    --line-soft:rgba(246,241,224,0.14);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; font-size:118%;}
   body{
-    background:
-      radial-gradient(ellipse at 20% 0%, #1a2247 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 15%, #1c2a4a 0%, transparent 45%),
-      var(--ink);
+    background:var(--ink);
     color:var(--parchment);
     font-family:'Work Sans', sans-serif;
-    font-weight:300;
+    font-weight:400;
+    line-height:1.6;
     overflow-x:hidden;
   }
   .stars{
-    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.55;
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.22;
     background-image:
       radial-gradient(1.5px 1.5px at 10% 20%, var(--gold-soft), transparent),
       radial-gradient(1px 1px at 80% 10%, var(--parchment), transparent),
@@ -47,10 +45,10 @@
   h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:.01em;}
   .eyebrow{
     font-family:'Work Sans', sans-serif; text-transform:uppercase; letter-spacing:.28em;
-    font-size:.68rem; color:var(--gold-soft); margin-bottom:1rem; display:block;
+    font-size:.78rem; color:var(--gold-soft); margin-bottom:1rem; display:block;
   }
-  .divider{width:64px; height:1px; background:var(--gold); opacity:.6; margin:1.6rem 0;}
-  p{color:var(--parchment-dim); font-weight:300; line-height:1.75; font-size:1.02rem;}
+  .divider{width:64px; height:1px; background:var(--gold); opacity:.7; margin:1.6rem 0;}
+  p{color:var(--parchment-dim); font-weight:400; line-height:1.75; font-size:1.08rem;}
 
   /* ---------- HERO ---------- */
   .hero{
@@ -441,6 +439,29 @@
     .equation{gap:.5rem;}
     .eq-block{min-width:96px; padding:.9rem 1rem;}
   }
+  /* =====================================================================
+     READABILITY FLOOR — exceeds WCAG 2.1 AAA (7:1 body text contrast)
+     and common minimum-font-size guidance (16px+ for any reading text).
+     Base html font-size is set to 118%, so 1rem ≈ 18.9px; every rule below
+     is written in rem so it still scales with the reader's own zoom.
+     ===================================================================== */
+  .eyebrow, .cluster .tag, .node, .eq-block .label, .unknown-row span,
+  .fear-row span, .reasons-row span, .step, .step-warn, .stage-item .en,
+  .tension-card .who, .closing .attribution, .legend-item, .warn,
+  .signal-list li, .cycle-step, .tl-desc, .qa-item .sk, .care-card .era {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+  }
+  .cluster h3, .care-card h4, .signal-card h3, .tension-card .who + p,
+  .nourish-card h4, .disability-grid h4 {
+    font-size: 1.15rem !important;
+  }
+  p, .translation, .a, .signal-note, .cluster p, .care-card p, .signal-card p,
+  .nourish-card p, .tension-card p {
+    font-size: 1.05rem !important;
+    line-height: 1.75 !important;
+  }
+  .devanagari{ font-size: 1.5rem !important; line-height: 2.4 !important; }
 </style>
 </head>
 <body>
